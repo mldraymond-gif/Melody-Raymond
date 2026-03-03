@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melody Raymond — SEO Specialist | WordPress Developer | SEO Instructor | Community Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --yellow:#FFD700;
+  --yellow-soft:#FFF0A0;
+  --yellow-pale:#FFFBE6;
+  --pink:#FFB6C1;
+  --pink-soft:#FFD6DC;
+  --pink-pale:#FFF0F3;
+  --white:#FFFFFF;
+  --ink:#1a1a1a;
+  --ink-light:#4a4a4a;
+  --ink-muted:#888;
+  --border:#F0E8EA;
+  --cream:#FFFDF8;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+
+/* CURSOR */
+.cursor{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--yellow);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:width .3s,height .3s}
+.cursor-ring{position:fixed;width:38px;height:38px;border-radius:50%;border:2px solid var(--pink);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .08s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;background:rgba(255,253,248,0.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:0.5rem}
+.nav-logo-star{color:var(--yellow);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--ink-light);font-size:0.85rem;font-weight:600;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--yellow);color:var(--ink) !important;padding:0.55rem 1.4rem;border-radius:100px;font-weight:700 !important;box-shadow:0 3px 12px rgba(255,215,0,0.4);transition:all .2s !important}
+.nav-cta:hover{transform:translateY(-2px) !important;box-shadow:0 6px 20px rgba(255,215,0,0.5) !important}
+
+/* HERO */
+.hero{min-height:100vh;padding:110px 7% 80px;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;background:linear-gradient(135deg,#FFFBE6 0%,#FFF0F3 50%,#FFFDF8 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,0.12),transparent 70%);top:-150px;right:-100px;pointer-events:none}
+.hero::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,182,193,0.15),transparent 70%);bottom:-100px;left:-50px;pointer-events:none}
+.hero-left{position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.75rem;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:var(--ink-light);margin-bottom:1.4rem}
+.hero-eyebrow-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:inline-block;animation:breathe 2.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.8rem);line-height:1.05;letter-spacing:-0.02em;color:var(--ink);margin-bottom:1rem}
+.hero-name em{font-style:italic;color:transparent;-webkit-text-stroke:2px var(--ink);display:block}
+.hero-titles{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.6rem}
+.ht{background:white;border:1.5px solid var(--border);padding:0.4rem 1rem;border-radius:100px;font-size:0.78rem;font-weight:700;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,0.04);transition:all .2s}
+.ht.pink{border-color:var(--pink);background:var(--pink-pale)}
+.ht.yellow{border-color:var(--yellow);background:var(--yellow-pale)}
+.hero-desc{font-size:1rem;color:var(--ink-light);line-height:1.8;max-width:480px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:3rem}
+.btn-primary{background:var(--yellow);color:var(--ink);padding:0.9rem 2rem;border-radius:100px;text-decoration:none;font-weight:700;font-size:0.92rem;box-shadow:0 4px 20px rgba(255,215,0,0.4);transition:all .25s}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(255,215,0,0.5)}
+.btn-outline{background:white;color:var(--ink);padding:0.9rem 1.8rem;border-radius:100px;text-decoration:none;font-weight:600;font-size:0.92rem;border:1.5px solid var(--border);transition:all .2s}
+.btn-outline:hover{border-color:var(--pink);background:var(--pink-pale)}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap}
+.hstat-val{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--ink);line-height:1}
+.hstat-label{font-size:0.75rem;color:var(--ink-muted);margin-top:0.25rem}
+.hero-right{display:flex;justify-content:center;align-items:center;position:relative;z-index:2}
+.hero-card{background:white;border-radius:24px;padding:2.4rem;box-shadow:0 20px 60px rgba(255,182,193,0.2),0 4px 20px rgba(0,0,0,0.05);max-width:360px;width:100%;border:1px solid var(--border);position:relative}
+.hero-card::before{content:'✦';position:absolute;top:-12px;right:20px;font-size:1.5rem;color:var(--yellow)}
+.hc-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--yellow),var(--pink));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.6rem;color:white;margin-bottom:1.2rem;font-weight:700}
+.hc-name{font-weight:800;font-size:1.2rem;color:var(--ink);margin-bottom:0.2rem}
+.hc-role{font-size:0.8rem;color:var(--ink-muted);margin-bottom:1.4rem;line-height:1.5}
+.hc-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem}
+.hc-tag{padding:0.28rem 0.75rem;border-radius:100px;font-size:0.7rem;font-weight:600}
+.hc-tag.y{background:var(--yellow-pale);color:#9a7700}
+.hc-tag.p{background:var(--pink-pale);color:#c0547d}
+.hc-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;border-top:1px solid var(--border);padding-top:1.3rem}
+.hcm-val{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--ink);line-height:1}
+.hcm-label{font-size:0.65rem;color:var(--ink-muted);margin-top:0.15rem}
+
+/* MARQUEE */
+.marquee{background:var(--ink);padding:0.95rem 0;overflow:hidden}
+.marquee-track{display:flex;gap:0;animation:marquee 32s linear infinite;width:max-content}
+.marquee-track span{white-space:nowrap;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);padding:0 2rem;display:flex;align-items:center;gap:2rem}
+.marquee-track span em{color:var(--yellow);font-style:normal;font-size:0.5rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* BRANDS */
+.brands{background:white;padding:52px 7%;border-bottom:1px solid var(--border)}
+.brands-label{text-align:center;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:2.2rem}
+.brands-row{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;border-radius:20px;overflow:hidden;border:1.5px solid var(--border)}
+.brand-item{flex:1;min-width:180px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2.2rem 2rem;transition:background .25s;border-right:1.5px solid var(--border)}
+.brand-item:last-child{border-right:none}
+.brand-item:hover{background:var(--yellow-pale)}
+.brand-logo-wrap{width:64px;height:64px;border-radius:14px;overflow:hidden;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;background:var(--cream);transition:border-color .25s;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.brand-item:hover .brand-logo-wrap{border-color:var(--yellow)}
+.brand-logo-wrap img{width:100%;height:100%;object-fit:contain;padding:8px}
+.brand-fallback{font-size:2rem;line-height:1}
+.brand-name{font-weight:700;font-size:0.82rem;color:var(--ink);letter-spacing:0.01em;text-align:center}
+.brand-site{font-size:0.72rem;color:var(--ink-muted)}
+
+/* SECTION BASE */
+section{padding:96px 7%}
+.s-eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.6rem}
+.s-eyebrow.yellow{color:#9a7700}
+.s-eyebrow.pink{color:#c0547d}
+.s-eyebrow::before{content:'';width:24px;height:2px;border-radius:2px;display:inline-block}
+.s-eyebrow.yellow::before{background:var(--yellow)}
+.s-eyebrow.pink::before{background:var(--pink)}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.18;letter-spacing:-0.02em;color:var(--ink);margin-bottom:0.8rem}
+.s-sub{color:var(--ink-muted);font-size:0.95rem;line-height:1.8;max-width:580px}
+
+/* SEO ACHIEVEMENTS */
+.achievements{background:var(--ink);position:relative;overflow:hidden}
+.achievements::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,0.07),transparent 70%);top:-100px;right:-100px;pointer-events:none}
+.achievements .s-eyebrow.yellow{color:rgba(255,215,0,0.7)}
+.achievements .s-eyebrow.yellow::before{background:rgba(255,215,0,0.7)}
+.achievements .s-title{color:white}
+.achievements .s-sub{color:rgba(255,255,255,0.5);margin-bottom:3rem}
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;background:rgba(255,255,255,0.06);border-radius:20px;overflow:hidden;margin-bottom:3rem}
+.ach-stat{background:var(--ink);padding:2.4rem 2rem;text-align:center;transition:background .3s}
+.ach-stat:hover{background:rgba(255,215,0,0.07)}
+.ach-val{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--yellow);line-height:1;margin-bottom:0.5rem}
+.ach-label{font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.4}
+.ach-proof{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem;position:relative;z-index:2}
+.ach-proof-text h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:white;margin-bottom:0.5rem}
+.ach-proof-text p{color:rgba(255,255,255,0.5);font-size:0.88rem;line-height:1.6;max-width:460px}
+.btn-yellow{background:var(--yellow);color:var(--ink);padding:0.85rem 2rem;border-radius:100px;text-decoration:none;font-weight:700;font-size:0.88rem;white-space:nowrap;flex-shrink:0;box-shadow:0 4px 16px rgba(255,215,0,0.35);transition:all .2s;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-yellow:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,215,0,0.5)}
+.ach-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.ach-case{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:1.8rem;transition:all .3s}
+.ach-case:hover{background:rgba(255,215,0,0.06);border-color:rgba(255,215,0,0.2);transform:translateY(-3px)}
+.ach-case-icon{font-size:1.8rem;margin-bottom:1rem}
+.ach-case h4{color:white;font-weight:700;margin-bottom:0.4rem;font-size:0.95rem}
+.ach-case p{color:rgba(255,255,255,0.45);font-size:0.82rem;line-height:1.6;margin-bottom:0.8rem}
+.ach-badge{display:inline-block;background:rgba(255,215,0,0.15);color:var(--yellow);padding:0.28rem 0.75rem;border-radius:100px;font-size:0.72rem;font-weight:700}
+
+/* WORDPRESS */
+.wordpress{background:white}
+.wp-intro{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-bottom:4rem}
+.wp-feature-list{display:flex;flex-direction:column;gap:1rem}
+.wp-feat{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:var(--cream);border-radius:14px;border:1px solid var(--border);transition:all .25s}
+.wp-feat:hover{border-color:var(--yellow);background:var(--yellow-pale);transform:translateX(4px)}
+.wp-feat-icon{font-size:1.4rem;flex-shrink:0}
+.wp-feat h4{font-weight:700;color:var(--ink);margin-bottom:0.2rem;font-size:0.9rem}
+.wp-feat p{color:var(--ink-muted);font-size:0.8rem;line-height:1.5}
+.wp-drive{background:linear-gradient(135deg,var(--yellow-pale),var(--pink-pale));border:1.5px solid var(--border);border-radius:20px;padding:2rem;text-align:center}
+.wp-drive-icon{font-size:3rem;margin-bottom:1rem}
+.wp-drive h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:0.5rem}
+.wp-drive p{color:var(--ink-muted);font-size:0.85rem;line-height:1.6;margin-bottom:1.4rem}
+.btn-pink{display:inline-flex;align-items:center;gap:0.5rem;background:var(--pink);color:var(--ink);padding:0.8rem 1.8rem;border-radius:100px;text-decoration:none;font-weight:700;font-size:0.85rem;box-shadow:0 4px 16px rgba(255,182,193,0.4);transition:all .2s}
+.btn-pink:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,182,193,0.5)}
+.wp-screenshots{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.wp-site{border-radius:16px;overflow:hidden;border:1.5px solid var(--border);transition:all .3s;background:white}
+.wp-site:hover{box-shadow:0 16px 40px rgba(255,182,193,0.15);transform:translateY(-4px);border-color:var(--pink)}
+.ws-thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.ws-body{padding:1.2rem}
+.ws-body h4{font-weight:700;font-size:0.9rem;margin-bottom:0.3rem}
+.ws-body p{font-size:0.78rem;color:var(--ink-muted);line-height:1.5;margin-bottom:0.8rem}
+.ws-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+.ws-tag{background:var(--pink-pale);color:#c0547d;padding:0.2rem 0.6rem;border-radius:100px;font-size:0.68rem;font-weight:600}
+
+/* INSTRUCTOR */
+.instructor{background:linear-gradient(135deg,#fffbe6 0%,#fff0f3 100%);position:relative;overflow:hidden}
+.inst-layout{display:grid;grid-template-columns:1.1fr 0.9fr;gap:4rem;align-items:start;margin-top:3rem}
+.course-card{background:white;border-radius:22px;box-shadow:0 20px 60px rgba(255,215,0,0.12),0 4px 20px rgba(0,0,0,0.05);overflow:hidden;border:1px solid var(--border)}
+.cc-head{background:linear-gradient(135deg,var(--yellow),#ffb347);padding:2rem 2.2rem}
+.cc-super{display:inline-block;background:rgba(255,255,255,0.25);padding:0.28rem 0.8rem;border-radius:100px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink);margin-bottom:0.8rem}
+.cc-head h3{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--ink);margin-bottom:0.4rem}
+.cc-head p{font-size:0.85rem;color:rgba(26,26,26,0.7);line-height:1.6}
+.cc-chips{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.cc-chip{background:rgba(255,255,255,0.35);padding:0.25rem 0.75rem;border-radius:100px;font-size:0.72rem;font-weight:600;color:var(--ink)}
+.cc-body{padding:2rem 2.2rem}
+.mods{display:flex;flex-direction:column;gap:0.9rem;margin-bottom:2rem}
+.mod{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem;background:var(--cream);border-radius:12px;border:1px solid var(--border);transition:all .2s}
+.mod:hover{border-color:var(--yellow);background:var(--yellow-pale)}
+.mod-n{width:30px;height:30px;flex-shrink:0;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:800;color:var(--ink)}
+.mod h4{font-weight:700;font-size:0.88rem;color:var(--ink);margin-bottom:0.15rem}
+.mod p{font-size:0.76rem;color:var(--ink-muted);line-height:1.5}
+.cc-links{display:flex;flex-direction:column;gap:0.8rem}
+.cc-link{display:flex;align-items:center;justify-content:space-between;padding:0.85rem 1.2rem;border-radius:12px;text-decoration:none;font-weight:700;font-size:0.85rem;transition:all .2s}
+.cc-link.yellow{background:var(--yellow);color:var(--ink)}
+.cc-link.yellow:hover{box-shadow:0 6px 20px rgba(255,215,0,0.4);transform:translateY(-1px)}
+.cc-link.pink{background:var(--pink-pale);color:#c0547d;border:1px solid var(--pink-soft)}
+.cc-link.pink:hover{background:var(--pink);color:var(--ink)}
+.inst-creds{display:flex;flex-direction:column;gap:1.6rem}
+.icred{display:flex;gap:1.1rem;align-items:flex-start;padding:1.4rem;background:white;border-radius:14px;border:1px solid var(--border);transition:all .25s}
+.icred:hover{border-color:var(--yellow);box-shadow:0 6px 24px rgba(255,215,0,0.1)}
+.icred-icon{width:42px;height:42px;flex-shrink:0;border-radius:12px;background:var(--yellow-pale);display:flex;align-items:center;justify-content:center;font-size:1.1rem;border:1px solid rgba(255,215,0,0.3)}
+.icred h4{font-weight:700;font-size:0.88rem;color:var(--ink);margin-bottom:0.25rem}
+.icred p{font-size:0.8rem;color:var(--ink-muted);line-height:1.55}
+
+/* CONTENT */
+.content-section{background:white}
+.content-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3rem}
+.content-types{display:flex;flex-direction:column;gap:1.1rem}
+.ct{display:flex;gap:1.1rem;align-items:flex-start;padding:1.3rem;background:var(--cream);border-radius:14px;border:1px solid var(--border);transition:all .25s}
+.ct:hover{border-color:var(--pink);background:var(--pink-pale);transform:translateX(4px)}
+.ct-icon{font-size:1.5rem;flex-shrink:0}
+.ct h4{font-weight:700;color:var(--ink);margin-bottom:0.2rem;font-size:0.9rem}
+.ct p{color:var(--ink-muted);font-size:0.8rem;line-height:1.5}
+.content-drive{background:linear-gradient(135deg,var(--pink-pale),var(--yellow-pale));border:1.5px solid var(--border);border-radius:20px;padding:2.5rem;text-align:center;position:relative;overflow:hidden}
+.content-drive::before{content:'✦ ✦ ✦';position:absolute;top:1rem;right:1.5rem;font-size:0.6rem;color:var(--pink);letter-spacing:4px}
+.content-drive-icon{font-size:3.5rem;margin-bottom:1rem}
+.content-drive h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:0.5rem}
+.content-drive p{color:var(--ink-muted);font-size:0.85rem;line-height:1.6;margin-bottom:1.8rem}
+
+/* COMMUNITY */
+.community{background:linear-gradient(135deg,#FFF0F3 0%,#FFFBE6 100%)}
+.comm-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.comm-feats{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.5rem}
+.cf{display:flex;gap:1rem;padding:1.3rem;background:white;border-radius:14px;border:1px solid var(--border);transition:all .25s}
+.cf:hover{border-color:var(--yellow);box-shadow:0 6px 24px rgba(255,215,0,0.1);transform:translateX(4px)}
+.cf-icon{font-size:1.4rem;flex-shrink:0}
+.cf h4{font-weight:700;color:var(--ink);margin-bottom:0.2rem;font-size:0.88rem}
+.cf p{color:var(--ink-muted);font-size:0.8rem;line-height:1.5}
+.comm-card-wrap{display:flex;flex-direction:column;gap:1.2rem}
+.comm-card{background:white;border-radius:20px;padding:2.2rem;box-shadow:0 16px 48px rgba(255,182,193,0.15);border:1px solid var(--border)}
+.comm-card h3{font-family:'Playfair Display',serif;font-size:1.35rem;margin-bottom:0.4rem}
+.comm-card > p{color:var(--ink-muted);font-size:0.85rem;line-height:1.6;margin-bottom:1.5rem}
+.comm-stats{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;margin-bottom:1.5rem}
+.cs{background:var(--cream);border-radius:12px;padding:1rem;text-align:center;border:1px solid var(--border)}
+.cs-val{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--ink)}
+.cs-label{font-size:0.7rem;color:var(--ink-muted);margin-top:0.15rem}
+.comm-cta{display:block;text-align:center;background:var(--ink);color:white;padding:0.85rem;border-radius:12px;text-decoration:none;font-weight:700;font-size:0.88rem;transition:all .2s}
+.comm-cta:hover{background:#333;transform:translateY(-1px)}
+
+/* CTA */
+.cta-section{background:var(--ink);text-align:center;padding:110px 7%;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,0.07),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-flowers{font-size:1.5rem;letter-spacing:0.5rem;margin-bottom:1.5rem;position:relative;z-index:2}
+.cta-section h2{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);color:white;margin-bottom:1.2rem;position:relative;z-index:2}
+.cta-section > p{color:rgba(255,255,255,0.55);max-width:520px;margin:0 auto 3rem;font-size:0.98rem;line-height:1.8;position:relative;z-index:2}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.btn-white{background:white;color:var(--ink);padding:0.9rem 2.2rem;border-radius:100px;text-decoration:none;font-weight:700;font-size:0.92rem;transition:all .2s}
+.btn-white:hover{background:var(--yellow);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:#111;color:rgba(255,255,255,0.35);padding:2.5rem 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.82rem}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1rem;color:rgba(255,255,255,0.6)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:rgba(255,255,255,0.4);text-decoration:none;transition:color .2s;font-size:0.8rem}
+.footer-links a:hover{color:var(--yellow)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.v{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero,.wp-intro,.inst-layout,.comm-layout,.content-layout{grid-template-columns:1fr;gap:2.5rem}
+  .hero-right,.inst-creds{display:none}
+  .ach-grid{grid-template-columns:1fr 1fr}
+  .ach-cases,.wp-screenshots{grid-template-columns:1fr 1fr}
+  .nav-links li:not(:last-child){display:none}
+  .brands-row{flex-direction:column}
+  .brand-item{border-right:none;border-bottom:1.5px solid var(--border)}
+  .brand-item:last-child{border-bottom:none}
+}
+@media(max-width:640px){
+  section{padding:70px 5%}
+  .ach-grid,.ach-cases,.wp-screenshots{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-star">✦</span>
+    Melody Raymond
+  </a>
+  <ul class="nav-links">
+    <li><a href="#achievements">Results</a></li>
+    <li><a href="#wordpress">WordPress</a></li>
+    <li><a href="#instructor">Teaching</a></li>
+    <li><a href="#content">Content</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me ✦</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> Available for Projects</div>
+    <h1 class="hero-name">Hello, I'm<em>Melody Raymond</em></h1>
+    <div class="hero-titles">
+      <span class="ht yellow">🔍 SEO Specialist</span>
+      <span class="ht pink">💻 WordPress Developer</span>
+      <span class="ht yellow">🎓 SEO Instructor</span>
+      <span class="ht pink">👥 SEO Community Manager</span>
+    </div>
+    <p class="hero-desc">I help businesses rank on Google, build stunning WordPress websites, teach SEO to the next generation, and lead a thriving community of SEO professionals.</p>
+    <div class="hero-btns">
+      <a href="#achievements" class="btn-primary">✦ See My Work</a>
+      <a href="#contact" class="btn-outline">Let's Talk →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-val">3+</div><div class="hstat-label">Years in SEO</div></div>
+      <div class="hstat"><div class="hstat-val">500+</div><div class="hstat-label">Community Members</div></div>
+      <div class="hstat"><div class="hstat-val">15+</div><div class="hstat-label">Students Taught</div></div>
+      <div class="hstat"><div class="hstat-val">↑183%</div><div class="hstat-label">Avg Traffic Growth</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hc-avatar">MR</div>
+      <div class="hc-name">Melody Raymond</div>
+      <div class="hc-role">SEO Specialist · WordPress Developer<br>SEO Instructor · Community Manager</div>
+      <div class="hc-tags">
+        <span class="hc-tag y">On-Page SEO</span>
+        <span class="hc-tag p">Technical SEO</span>
+        <span class="hc-tag y">WordPress</span>
+        <span class="hc-tag p">E-E-A-T</span>
+        <span class="hc-tag y">Content Writing</span>
+        <span class="hc-tag p">AEO / GEO</span>
+        <span class="hc-tag y">Topical Authority</span>
+        <span class="hc-tag p">Local SEO</span>
+      </div>
+      <div class="hc-metrics">
+        <div><div class="hcm-val">↑183%</div><div class="hcm-label">Traffic Growth</div></div>
+        <div><div class="hcm-val">Top 3</div><div class="hcm-label">Rankings</div></div>
+        <div><div class="hcm-val">15+</div><div class="hcm-label">Students</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>SEO Specialist <em>✦</em></span>
+    <span>WordPress Developer <em>✦</em></span>
+    <span>SEO Instructor <em>✦</em></span>
+    <span>Community Manager <em>✦</em></span>
+    <span>Technical SEO <em>✦</em></span>
+    <span>Content Writing <em>✦</em></span>
+    <span>E-E-A-T Optimization <em>✦</em></span>
+    <span>AI Search · AEO/GEO <em>✦</em></span>
+    <span>Topical Authority <em>✦</em></span>
+    <span>Keyword Research <em>✦</em></span>
+    <span>SEO Specialist <em>✦</em></span>
+    <span>WordPress Developer <em>✦</em></span>
+    <span>SEO Instructor <em>✦</em></span>
+    <span>Community Manager <em>✦</em></span>
+    <span>Technical SEO <em>✦</em></span>
+    <span>Content Writing <em>✦</em></span>
+    <span>E-E-A-T Optimization <em>✦</em></span>
+    <span>AI Search · AEO/GEO <em>✦</em></span>
+    <span>Topical Authority <em>✦</em></span>
+    <span>Keyword Research <em>✦</em></span>
+  </div>
+</div>
+
+<!-- BRANDS -->
+<div class="brands">
+  <div class="brands-label">Brands &amp; Clients I've Worked With</div>
+  <div class="brands-row">
+
+    <div class="brand-item reveal">
+      <div class="brand-logo-wrap" id="logo-gehi">
+        <img
+          src="https://www.google.com/s2/favicons?domain=gehilaw.com&sz=128"
+          alt="Gehi Law"
+          onerror="this.parentElement.innerHTML='<span class=brand-fallback>⚖️</span>'"
+        >
+      </div>
+      <div>
+        <div class="brand-name">Gehi Law</div>
+        <div class="brand-site">gehilaw.com</div>
+      </div>
+    </div>
+
+    <div class="brand-item reveal rd1">
+      <div class="brand-logo-wrap" id="logo-tealpot">
+        <img
+          src="https://www.google.com/s2/favicons?domain=tealpot.com&sz=128"
+          alt="Tealpot"
+          onerror="this.parentElement.innerHTML='<span class=brand-fallback>🫖</span>'"
+        >
+      </div>
+      <div>
+        <div class="brand-name">Tealpot</div>
+        <div class="brand-site">tealpot.com</div>
+      </div>
+    </div>
+
+    <div class="brand-item reveal rd2">
+      <div class="brand-logo-wrap" id="logo-sportconn">
+        <img
+          src="https://www.google.com/s2/favicons?domain=sportconn.com&sz=128"
+          alt="SportConn"
+          onerror="this.parentElement.innerHTML='<span class=brand-fallback>🏆</span>'"
+        >
+      </div>
+      <div>
+        <div class="brand-name">SportConn</div>
+        <div class="brand-site">sportconn.com</div>
+      </div>
+    </div>
+
+    <div class="brand-item reveal rd3">
+      <div class="brand-logo-wrap" id="logo-macie">
+        <img
+          src="https://www.google.com/s2/favicons?domain=maciemedical.com&sz=128"
+          alt="Macie Medical"
+          onerror="this.parentElement.innerHTML='<span class=brand-fallback>🩺</span>'"
+        >
+      </div>
+      <div>
+        <div class="brand-name">Macie Medical</div>
+        <div class="brand-site">maciemedical.com</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 1. SEO ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+  <div class="s-eyebrow yellow">Proof of Work</div>
+  <div class="s-title">SEO Achievements &amp; Results</div>
+  <p class="s-sub">Real results from real campaigns. Every number here represents a client or project where strategic SEO moved the needle significantly.</p>
+  <div class="ach-grid">
+    <div class="ach-stat reveal"><div class="ach-val">↑183%</div><div class="ach-label">Average Organic<br>Traffic Growth</div></div>
+    <div class="ach-stat reveal rd1"><div class="ach-val">Top 3</div><div class="ach-label">Rankings Achieved<br>Across Projects</div></div>
+    <div class="ach-stat reveal rd2"><div class="ach-val">240%</div><div class="ach-label">Impressions Growth<br>in 90 Days</div></div>
+    <div class="ach-stat reveal rd3"><div class="ach-val">12+</div><div class="ach-label">Keywords Ranked<br>on Page One</div></div>
+  </div>
+  <div class="ach-proof reveal">
+    <div class="ach-proof-text">
+      <h3>📁 View Full SEO Results &amp; Case Studies</h3>
+      <p>Screenshots, Google Search Console data, ranking reports, and before/after analytics from real SEO campaigns — all documented and available to view.</p>
+    </div>
+    <a href="https://drive.google.com/drive/folders/1z68DTIUeOCa003HBYMQHHjfTjMMT9eS-?usp=sharing" target="_blank" class="btn-yellow">📂 Open Drive Folder →</a>
+  </div>
+  <div class="ach-cases">
+    <div class="ach-case reveal">
+      <div class="ach-case-icon">📈</div>
+      <h4>Organic Traffic Growth</h4>
+      <p>Complete SEO overhaul — technical audit, keyword restructuring, and content optimization delivering sustained organic growth.</p>
+      <span class="ach-badge">↑ 183% Traffic</span>
+    </div>
+    <div class="ach-case reveal rd1">
+      <div class="ach-case-icon">🏛️</div>
+      <h4>Topical Authority Build</h4>
+      <p>Content clusters and pillar pages establishing niche authority, recovering rankings after a major Google algorithm update.</p>
+      <span class="ach-badge">↑ 240% Impressions</span>
+    </div>
+    <div class="ach-case reveal rd2">
+      <div class="ach-case-icon">🤖</div>
+      <h4>AI Search Optimization</h4>
+      <p>Restructured client content for AEO and GEO — now consistently featured in Google's AI Overviews for key target queries.</p>
+      <span class="ach-badge">Featured in AI Overviews</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. WORDPRESS -->
+<section class="wordpress" id="wordpress">
+  <div class="s-eyebrow pink">WordPress Development</div>
+  <div class="s-title">Websites I Build</div>
+  <div class="wp-intro">
+    <div>
+      <p class="s-sub" style="margin-bottom:2rem">I design and develop fast, beautiful, SEO-ready WordPress websites — built not just to look great, but to rank and convert from day one.</p>
+      <div class="wp-feature-list">
+        <div class="wp-feat reveal">
+          <div class="wp-feat-icon">⚡</div>
+          <div><h4>Speed-Optimised Builds</h4><p>Every site is tuned for Core Web Vitals — fast load times, clean code, and mobile-first design.</p></div>
+        </div>
+        <div class="wp-feat reveal rd1">
+          <div class="wp-feat-icon">🔍</div>
+          <div><h4>SEO Built In from Day One</h4><p>Proper site structure, schema markup, clean URLs, and on-page optimization baked into every build.</p></div>
+        </div>
+        <div class="wp-feat reveal rd2">
+          <div class="wp-feat-icon">🎨</div>
+          <div><h4>Custom Design &amp; Branding</h4><p>Clean, modern designs tailored to each client's brand — no generic templates, no cookie-cutter layouts.</p></div>
+        </div>
+        <div class="wp-feat reveal rd3">
+          <div class="wp-feat-icon">🛒</div>
+          <div><h4>WooCommerce &amp; E-Commerce</h4><p>Full e-commerce builds with product pages, payment gateways, and conversion-optimized layouts.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="wp-drive reveal">
+      <div class="wp-drive-icon">🖥️</div>
+      <h3>View WordPress Portfolio</h3>
+      <p>Browse screenshots and live examples of WordPress websites I've designed and built — from business sites to full e-commerce stores.</p>
+      <a href="https://drive.google.com/drive/folders/1FdXax0nF-6594-utL7WRPCA07Z6UBzU5?usp=sharing" target="_blank" class="btn-pink">📂 Open Website Portfolio →</a>
+    </div>
+  </div>
+  <div class="wp-screenshots">
+    <div class="wp-site reveal">
+      <div class="ws-thumb" style="background:linear-gradient(135deg,#fff0f3,#ffd6dc)">🌸</div>
+      <div class="ws-body"><h4>Business / Service Website</h4><p>Clean, professional sites for service-based businesses — fast, SEO-optimized, and built to convert visitors.</p><div class="ws-tags"><span class="ws-tag">WordPress</span><span class="ws-tag">SEO</span><span class="ws-tag">Elementor</span></div></div>
+    </div>
+    <div class="wp-site reveal rd1">
+      <div class="ws-thumb" style="background:linear-gradient(135deg,#fffbe6,#fff0a0)">💛</div>
+      <div class="ws-body"><h4>E-Commerce Store</h4><p>Full WooCommerce builds with optimized product pages, fast checkout, and SEO-ready category structure.</p><div class="ws-tags"><span class="ws-tag">WooCommerce</span><span class="ws-tag">SEO</span><span class="ws-tag">Speed</span></div></div>
+    </div>
+    <div class="wp-site reveal rd2">
+      <div class="ws-thumb" style="background:linear-gradient(135deg,#f0f9ff,#bae6fd)">💼</div>
+      <div class="ws-body"><h4>Blog / Content Site</h4><p>SEO-first content sites with topical architecture, schema markup, and content structures built to rank.</p><div class="ws-tags"><span class="ws-tag">Blog</span><span class="ws-tag">Schema</span><span class="ws-tag">Content SEO</span></div></div>
+    </div>
+    <div class="wp-site reveal">
+      <div class="ws-thumb" style="background:linear-gradient(135deg,#f5f3ff,#ddd6fe)">✨</div>
+      <div class="ws-body"><h4>Portfolio / Personal Brand</h4><p>Polished personal brand sites and portfolios — designed to impress and rank for your name and niche.</p><div class="ws-tags"><span class="ws-tag">Portfolio</span><span class="ws-tag">Personal Brand</span></div></div>
+    </div>
+    <div class="wp-site reveal rd1">
+      <div class="ws-thumb" style="background:linear-gradient(135deg,#ecfdf5,#6ee7b7)">🌿</div>
+      <div class="ws-body"><h4>Local Business Site</h4><p>Local SEO-optimized sites with Google Business integration, local schema, and location-targeted content.</p><div class="ws-tags"><span class="ws-tag">Local SEO</span><span class="ws-tag">GMB</span><span class="ws-tag">Schema</span></div></div>
+    </div>
+    <div class="wp-site reveal rd2">
+      <div class="ws-thumb" style="background:linear-gradient(135deg,#fef9c3,#fde68a)">🏫</div>
+      <div class="ws-body"><h4>Educational / Course Site</h4><p>LMS-powered course sites with enrolment flows, lesson pages, and SEO-optimized course content structure.</p><div class="ws-tags"><span class="ws-tag">LMS</span><span class="ws-tag">Courses</span><span class="ws-tag">WordPress</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. INSTRUCTOR -->
+<section class="instructor" id="instructor">
+  <div class="s-eyebrow yellow">Teaching &amp; Education</div>
+  <div class="s-title">SEO Instructor &amp; Educator</div>
+  <p class="s-sub">I don't just practice SEO — I teach it. My structured, hands-on courses cover SEO and content writing, turning complete beginners into confident SEO professionals.</p>
+  <div class="inst-layout">
+    <div class="course-card reveal">
+      <div class="cc-head">
+        <div class="cc-super">🎓 Live on Odurinde eLearning</div>
+        <h3>Search Engine Optimization (SEO)</h3>
+        <p>A comprehensive two-module course from fundamentals to advanced strategy — with hands-on projects using real websites and industry tools.</p>
+        <div class="cc-chips">
+          <span class="cc-chip">📹 13 Lessons</span>
+          <span class="cc-chip">📝 2 Quizzes</span>
+          <span class="cc-chip">🎓 15+ Students</span>
+          <span class="cc-chip">🏆 Certificate</span>
+        </div>
+      </div>
+      <div class="cc-body">
+        <div class="mods">
+          <div class="mod">
+            <div class="mod-n">1</div>
+            <div><h4>Module 1: SEO Fundamentals</h4><p>How search engines work · Keyword research · On-page SEO · Off-page SEO · Technical SEO (30+ Google operators) · Local SEO · Practical audit project</p></div>
+          </div>
+          <div class="mod">
+            <div class="mod-n">2</div>
+            <div><h4>Module 2: Advanced SEO</h4><p>Algorithm updates &amp; E-E-A-T · Topical authority &amp; content clusters · Comprehensive site audits · AI search (SGE / AEO / GEO) · SEO ROI measurement · Advanced strategy project</p></div>
+          </div>
+        </div>
+        <div class="cc-links">
+          <a href="https://www.odurinde.com/courses/seo/" target="_blank" class="cc-link yellow">Enrol on Odurinde eLearning <span>→</span></a>
+          <a href="https://drive.google.com/drive/folders/1hhRkzbdBvUAFFng2YRnbqyO1GEBcLEcw?usp=sharing" target="_blank" class="cc-link pink">📂 View Course Materials &amp; Proof <span>→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="inst-creds">
+      <div class="icred reveal"><div class="icred-icon">📚</div><div><h4>Practical-First Teaching</h4><p>Every lesson includes real exercises using live websites, industry tools, and actual keyword data. Students apply skills immediately.</p></div></div>
+      <div class="icred reveal rd1"><div class="icred-icon">🏆</div><div><h4>Certificate of Completion</h4><p>Students receive an official certificate to validate SEO skills for career advancement or freelance opportunities.</p></div></div>
+      <div class="icred reveal rd2"><div class="icred-icon">🔮</div><div><h4>Future-Proof Curriculum</h4><p>AI search (AEO/GEO), evolving ranking systems, E-E-A-T, and modern strategy — students stay ahead of every algorithm update.</p></div></div>
+      <div class="icred reveal"><div class="icred-icon">✍️</div><div><h4>Content Writing Courses</h4><p>Beyond SEO, I also teach SEO-driven content writing — helping writers produce content that ranks, engages, and converts.</p></div></div>
+      <div class="icred reveal rd1"><div class="icred-icon">👥</div><div><h4>Community-Backed Support</h4><p>Students get access to my active SEO community for ongoing updates, peer support, and career guidance beyond the course.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CONTENT -->
+<section class="content-section" id="content">
+  <div class="s-eyebrow pink">Writing &amp; Content</div>
+  <div class="s-title">Articles, Copies &amp; Content Work</div>
+  <div class="content-layout">
+    <div>
+      <p class="s-sub" style="margin-bottom:2rem">I write SEO-optimised content that ranks and converts — from long-form blog posts and landing page copy to product descriptions and brand storytelling.</p>
+      <div class="content-types">
+        <div class="ct reveal"><div class="ct-icon">📝</div><div><h4>Long-Form Blog Articles</h4><p>In-depth, well-researched articles built on keyword strategy and search intent — designed to rank for competitive terms.</p></div></div>
+        <div class="ct reveal rd1"><div class="ct-icon">🖊️</div><div><h4>Landing Page Copy</h4><p>Persuasive, conversion-focused copy with SEO structure — headlines, CTAs, and messaging that drives action.</p></div></div>
+        <div class="ct reveal rd2"><div class="ct-icon">🛍️</div><div><h4>Product &amp; E-Commerce Content</h4><p>SEO-optimized product descriptions and category pages that rank and convert browsers into buyers.</p></div></div>
+        <div class="ct reveal rd3"><div class="ct-icon">📧</div><div><h4>Email &amp; Brand Copy</h4><p>Engaging email sequences and brand copy that communicates clearly and drives meaningful results.</p></div></div>
+      </div>
+    </div>
+    <div class="content-drive reveal">
+      <div class="content-drive-icon">✍️</div>
+      <h3>Read My Articles &amp; Copy Samples</h3>
+      <p>Browse a curated collection of my published articles, SEO content pieces, and copywriting samples — all demonstrating SEO-first writing in action.</p>
+      <a href="https://drive.google.com/drive/folders/1PW8D1GXRQOWzlQiiYAQuJDXDY0A-k6CZ?usp=sharing" target="_blank" class="btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem">📂 View Articles &amp; Copies →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. COMMUNITY -->
+<section class="community" id="community">
+  <div class="comm-layout">
+    <div>
+      <div class="s-eyebrow pink">Community</div>
+      <div class="s-title">SEO Community Manager</div>
+      <p class="s-sub">I manage a thriving community of aspiring and professional SEOs — posting regular updates, sharing strategies, and building a space where everyone grows together.</p>
+      <div class="comm-feats">
+        <div class="cf reveal"><div class="cf-icon">📢</div><div><h4>Regular SEO Industry Updates</h4><p>Algorithm changes, Google updates, and AI search developments — timely posts so members stay ahead, not behind.</p></div></div>
+        <div class="cf reveal rd1"><div class="cf-icon">🤝</div><div><h4>Peer Learning &amp; Networking</h4><p>A collaborative space where beginners learn from seasoned professionals and build meaningful industry connections.</p></div></div>
+        <div class="cf reveal rd2"><div class="cf-icon">💡</div><div><h4>Tips, Templates &amp; Resources</h4><p>Actionable strategies, checklists, and templates shared regularly — practical tools members can use immediately.</p></div></div>
+        <div class="cf reveal rd3"><div class="cf-icon">🎯</div><div><h4>Career &amp; Freelance Guidance</h4><p>Landing your first client, growing your rates, building your brand — guidance at every stage of an SEO career.</p></div></div>
+      </div>
+    </div>
+    <div class="comm-card-wrap">
+      <div class="comm-card reveal">
+        <h3>SEO Community Hub 🌸</h3>
+        <p>A growing space for aspiring and professional SEOs — managed by Melody Raymond with love and expertise.</p>
+        <div class="comm-stats">
+          <div class="cs"><div class="cs-val">500+</div><div class="cs-label">Members</div></div>
+          <div class="cs"><div class="cs-val">Daily</div><div class="cs-label">Posts &amp; Updates</div></div>
+          <div class="cs"><div class="cs-val">All Levels</div><div class="cs-label">Welcome</div></div>
+          <div class="cs"><div class="cs-val">Free</div><div class="cs-label">to Join</div></div>
+        </div>
+        <a href="#contact" class="comm-cta">Join the Community →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-flowers">🌸 ✦ 🌼 ✦ 🌸</div>
+  <h2>Let's Work Together</h2>
+  <p>Whether you need SEO strategy, a WordPress website, content writing, want to learn SEO, or join the community — I'm here for it all.</p>
+  <div class="cta-btns">
+    <a href="mailto:hello@melodyraymond.com" class="btn-white">📩 Get in Touch</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">✦ Melody Raymond</span>
+  <span>© 2026 · SEO Specialist | WordPress Developer | SEO Instructor | Community Manager</span>
+  <div class="footer-links">
+    <a href="https://www.odurinde.com/courses/seo/" target="_blank">SEO Course</a>
+    <a href="https://drive.google.com/drive/folders/1z68DTIUeOCa003HBYMQHHjfTjMMT9eS-?usp=sharing" target="_blank">SEO Results</a>
+    <a href="mailto:hello@melodyraymond.com">Contact</a>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var cur = document.getElementById('cur');
+  var ring = document.getElementById('ring');
+  var mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', function(e) {
+    mx = e.clientX;
+    my = e.clientY;
+    cur.style.left = mx + 'px';
+    cur.style.top = my + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.1;
+    ry += (my - ry) * 0.1;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  var links = document.querySelectorAll('a, button');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('mouseenter', function() {
+      cur.style.width = '20px';
+      cur.style.height = '20px';
+    });
+    links[i].addEventListener('mouseleave', function() {
+      cur.style.width = '12px';
+      cur.style.height = '12px';
+    });
+  }
+
+  var revealEls = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('v');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  for (var j = 0; j < revealEls.length; j++) {
+    observer.observe(revealEls[j]);
+  }
+})();
+</script>
+</body>
+</html>
